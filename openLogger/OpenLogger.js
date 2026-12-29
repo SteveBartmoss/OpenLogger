@@ -37,5 +37,9 @@ export class OpenLogger {
     SuccessLog(message) {
         this.Log('SUCCESS',message,this.Colors.Green,null)
     }
+
+    CustomLog(topic, message) {
+        this.Log(topic, message, this.Colors.Cyan, null)
+    }
     
 }
