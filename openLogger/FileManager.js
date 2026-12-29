@@ -1,11 +1,11 @@
-import { appendFile, readFile, mkdir, readdir } from 'node:fs/promises';
+import { appendFile, readFile, mkdir, readdir, rm } from 'node:fs/promises';
 import { dirname, join, resolve } from 'node:path';
 
 export class FileManager {
 
     filePath = resolve(process.cwd(), 'logs');
 
-    async write(content){
+    async write(content) {
 
         const date = new Date()
 
@@ -28,7 +28,7 @@ export class FileManager {
     }
 
     async read(fileName) {
-        
+
         const filepath = join(this.filePath, fileName);
 
         try {
@@ -39,7 +39,7 @@ export class FileManager {
 
     }
 
-    async list(){
+    async list() {
 
         try {
             return await readdir(this.filePath);
@@ -49,11 +49,22 @@ export class FileManager {
 
     }
 
-    rotate(){
+    rotate() {
 
     }
 
-    rebase(){
+    async rebase() {
+        try {
 
+            await rm(this.filePath, {
+                recursive: true,
+                force: true
+            })
+
+        } catch (error) {
+            throw new Error('Failed to remove logs directory', {
+                cause: error
+            });
+        }
     }
 }
