@@ -7,7 +7,11 @@ export class FileManager {
 
     async write(content){
 
-        const filepath = join(this.filePath, 'logs.log');
+        const date = new Date()
+
+        const fileName = `${date.toISOString().slice(0, 10)}.log`;
+
+        const filepath = join(this.filePath, fileName);
 
         try {
 
@@ -23,9 +27,9 @@ export class FileManager {
 
     }
 
-    async read() {
+    async read(fileName) {
         
-        const filepath = join(this.filePath, 'logs.log');
+        const filepath = join(this.filePath, fileName);
 
         try {
             return await readFile(filepath, 'utf-8');
